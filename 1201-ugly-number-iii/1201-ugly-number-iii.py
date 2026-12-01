@@ -11,7 +11,7 @@ class Solution:
                     - x // ab - x // ac - x // bc >= n
             )
 
-        l, r = 1, 10 ** 18
+        l, r = 1, min(a, b, c) * n
 
         while l < r:
             m = l + (r - l) // 2
