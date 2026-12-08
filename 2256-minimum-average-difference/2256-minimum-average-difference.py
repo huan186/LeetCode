@@ -2,7 +2,7 @@ class Solution:
     def minimumAverageDifference(self, nums: list[int]) -> int:
         n = len(nums)
         total = sum(nums)
-        min_avg_diff = 10 ** 5 + 1
+        min_avg_diff = 100_001
         res = 0
         s = 0
         for i in range(n):
