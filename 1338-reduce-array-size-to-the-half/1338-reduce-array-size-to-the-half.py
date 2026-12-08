@@ -1,8 +1,7 @@
 class Solution:
     def minSetSize(self, arr: list[int]) -> int:
         n = len(arr)
-        cnt = 0
-        res = 0
+        res = cnt = 0
         for c in sorted(Counter(arr).values(), reverse=True):
             cnt += c
             res += 1
