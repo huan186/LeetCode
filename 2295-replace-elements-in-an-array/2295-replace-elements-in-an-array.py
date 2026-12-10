@@ -2,9 +2,8 @@ class Solution:
     def arrayChange(self, nums: list[int], operations: list[list[int]]) -> list[int]:
         mp = {v: i for i, v in enumerate(nums)}
         for old, new in operations:
-            i = mp[old]
+            i = mp.pop(old)
             nums[i] = new
-            del(mp[old])
             mp[new] = i
         return nums
 
