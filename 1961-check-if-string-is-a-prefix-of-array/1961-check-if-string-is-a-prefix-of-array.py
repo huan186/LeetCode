@@ -6,9 +6,9 @@ class Solution:
             if i + m > n:
                 return False
             for j in range(m):
-                if s[i + j] != w[j]:
+                if s[i] != w[j]:
                     return False
-            i += m
+                i += 1
             if i == n:
                 return True
         return False
