@@ -1,10 +1,6 @@
 class Solution:
     def minDeletion(self, s: str, k: int) -> int:
-        cnt = [0] * 26
-        for c in s:
-            cnt[ord(c) - ord('a')] += 1
-        cnt.sort(reverse=True)
-        return len(s) - sum(cnt[:k])
+        return sum(sorted(Counter(s).values(), reverse=True)[k:])
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
