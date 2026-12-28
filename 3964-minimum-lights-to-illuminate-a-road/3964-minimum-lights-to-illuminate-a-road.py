@@ -1,17 +1,25 @@
 class Solution:
     def minLights(self, lights: list[int]) -> int:
         n = len(lights)
-        a = [0] * (n + 4)
+        a = [0] * (n + 1)
+
         for i, v in enumerate(lights):
-            a[max(1, i - v + 1)] += v
-            a[min(n + 1, i + v + 2)] -= v
-        res = 0
+            if v:
+                l = max(0, i - v)
+                r = min(n, i + v + 1)
+                a[l] += 1
+                a[r] -= 1
+
+        res = cur = 0
+
         for i in range(n):
-            a[i + 1] += a[i]
-            if a[i + 1] == 0:
+            cur += a[i]
+
+            if cur == 0:
                 res += 1
-                a[i + 1] = 1
-                a[i + 4] -= 1
+                cur += 1
+                a[min(n, i + 3)] -= 1
+
         return res
 
 # Synced seamlessly with LeetHub Pro
