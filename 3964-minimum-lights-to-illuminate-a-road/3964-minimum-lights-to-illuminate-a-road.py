@@ -5,16 +5,13 @@ class Solution:
 
         for i, v in enumerate(lights):
             if v:
-                l = max(0, i - v)
-                r = min(n, i + v + 1)
-                a[l] += 1
-                a[r] -= 1
+                a[max(0, i - v)] += 1
+                a[min(n, i + v + 1)] -= 1
 
         res = cur = 0
 
         for i in range(n):
             cur += a[i]
-
             if cur == 0:
                 res += 1
                 cur += 1
