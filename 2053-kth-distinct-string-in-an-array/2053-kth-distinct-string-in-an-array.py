@@ -4,8 +4,10 @@ class Solution:
         distinct = []
         for x in arr:
             if cnt[x] == 1:
+                if len(distinct) == k - 1:
+                    return x
                 distinct.append(x)
-        return '' if k > len(distinct) else distinct[k - 1]
+        return ''
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
